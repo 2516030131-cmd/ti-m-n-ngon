@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiệm Ăn Online - Đặt Hàng Nhanh</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <header class="bg-red-500 text-white text-center py-6 shadow-md">
+        <h1 class="text-3xl font-bold">🍕 Tiệm Ăn Ngon Mỗi Ngày 🍔</h1>
+        <p class="mt-2 text-sm opacity-90">Đặt hàng nhanh chóng - Giao hàng tận nơi - Thông báo qua Email</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold text-center mb-8 text-gray-700">Menu Hôm Nay</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80" alt="Cơm Tấm" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold mb-2">Cơm Tấm Sườn Bì Chả</h3>
+                    <p class="text-red-600 font-bold text-lg mb-4">45.000 đ</p>
+                    <button onclick="chonMon('Cơm Tấm Sườn Bì Chả')" class="w-full bg-red-500 hover:bg-red-600 text-white font-medium py-2 rounded transition cursor-pointer">
+                        Đặt Mua Ngay
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=600&q=80" alt="Phở Bò" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold mb-2">Phở Bò Đặc Biệt</h3>
+                    <p class="text-red-600 font-bold text-lg mb-4">50.000 đ</p>
+                    <button onclick="chonMon('Phở Bò Đặc Biệt')" class="w-full bg-red-500 hover:bg-red-600 text-white font-medium py-2 rounded transition cursor-pointer">
+                        Đặt Mua Ngay
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="Pizza" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold mb-2">Pizza Thập Cẩm</h3>
+                    <p class="text-red-600 font-bold text-lg mb-4">120.000 đ</p>
+                    <button onclick="chonMon('Pizza Thập Cẩm')" class="w-full bg-red-500 hover:bg-red-600 text-white font-medium py-2 rounded transition cursor-pointer">
+                        Đặt Mua Ngay
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="my-12 border-gray-200">
+
+        <div id="form-dat-hang" class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-lg border border-gray-100">
+            <h2 class="text-xl font-bold text-center mb-6 text-red-500">Thông Tin Đặt Hàng</h2>
+            
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-4">
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-600">Món ăn đã chọn:</label>
+                    <input type="text" id="mon_an" name="Món ăn" readonly required 
+                           class="w-full p-2 border border-gray-300 rounded bg-gray-100 font-semibold text-red-600 focus:outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-600">Tên của bạn:</label>
+                    <input type="text" name="Tên khách hàng" required 
+                           class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:border-red-400">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-600">Số điện thoại:</label>
+                    <input type="tel" name="Số điện thoại" required 
+                           class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:border-red-400">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-600">Địa chỉ giao hàng:</label>
+                    <textarea name="Địa chỉ" rows="3" required 
+                              class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:border-red-400" 
+                              placeholder="Số nhà, tên đường, quận/huyện..."></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-600">Ghi chú thêm (nếu có):</label>
+                    <input type="text" name="Ghi chú" 
+                           class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:border-red-400" 
+                           placeholder="Ví dụ: Ít cay, giao trước 12h...">
+                </div>
+                
+                <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded text-lg shadow transition cursor-pointer">
+                    Xác Nhận Đặt Hàng
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function chonMon(tenMon) {
+            document.getElementById('mon_an').value = tenMon;
+            document.getElementById('form-dat-hang').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
